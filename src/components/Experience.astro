@@ -1,0 +1,143 @@
+---
+import { jobs } from "../data/experience";
+import Bubble from "./Bubble.astro";
+import ExperienceCurve from "./ExperienceCurve.astro";
+import Mascot from "./Mascot.astro";
+import Tag from "./Tag.astro";
+---
+
+<section class="exp" id="experience">
+  <div class="wrap grid">
+    <ExperienceCurve />
+    <div class="side">
+      <div>
+        <h2>Experience</h2>
+        <p class="intro">
+          My path into tech took a few turns, and I'm glad it did. Working with
+          people across different industries taught me to listen, stay accurate
+          and pick up new tools fast. I've been on the user's side of the
+          screen, so I build for the people who'll actually use it.
+        </p>
+      </div>
+      <div class="lap">
+        <Mascot pose="laptop" alt="Clay figure of Lynn holding a laptop" />
+        <Bubble side="l" aria-hidden="true">
+          Curious what comes next!
+        </Bubble>
+      </div>
+    </div>
+    <div>
+      <ol class="tl">
+        {jobs.map((job) => (
+          <li class="job">
+            <span class="y">{job.years}</span>
+            <div>
+              <h3>
+                {job.title}
+                {job.tag && <Tag variant="label">{job.tag}</Tag>}
+              </h3>
+              <p class="at">{job.at}</p>
+              <p>{job.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 601px) {
+    #experience {
+      min-height: 0;
+      padding-block: clamp(56px, 9vh, 100px);
+      scroll-margin-top: 28px;
+    }
+  }
+  .exp .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 5vw, 80px);
+    position: relative;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .intro {
+    font-size: 17px;
+    color: var(--soft);
+    margin-top: var(--gap-intro);
+    max-width: 22em;
+  }
+  .lap {
+    position: relative;
+    margin-top: auto;
+    width: min(100%, 240px, 25vh);
+  }
+  .lap :global(img) {
+    width: 100%;
+    filter: drop-shadow(0 14px 10px rgba(20, 35, 50, 0.18));
+  }
+  .lap :global(.talk) {
+    left: 70%;
+    top: -2%;
+  }
+  .tl {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s2);
+    position: relative;
+    z-index: 1;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--s3);
+    background: color-mix(in srgb, var(--panel) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    border-radius: 14px;
+    padding: var(--s3);
+  }
+  .job .y {
+    font-size: 19px;
+    line-height: 1.35;
+    padding-top: 1px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .job h3 {
+    font-size: clamp(17px, 2.8vh, 21px);
+    font-weight: 600;
+  }
+  .job .at {
+    color: var(--soft);
+    font-size: 14px;
+    margin: 4px 0 var(--s1);
+  }
+  .job p {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .exp .grid {
+      grid-template-columns: 1fr;
+    }
+    .lap {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

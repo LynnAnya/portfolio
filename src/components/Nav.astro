@@ -1,0 +1,127 @@
+---
+import { navLinks } from "../data/site";
+import Logo from "./Logo.astro";
+
+/* Section links point back to the home page from other pages (e.g. the 404). */
+const home = Astro.url.pathname === "/" ? "" : "/";
+const resolve = (href: string) => (href.startsWith("#") ? home + href : href);
+---
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <Logo href={resolve("#top")} />
+    <nav class="links" aria-label="Main">
+      {navLinks.map((link) => (
+        <a
+          class={link.class}
+          href={resolve(link.href)}
+          {...(link.newTab && { target: "_blank", rel: "noopener noreferrer" })}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById("nav")!;
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    padding-top: 26px;
+    transition:
+      padding 0.3s,
+      background 0.3s;
+  }
+  .nav .wrap {
+    max-width: 1640px;
+    padding-left: max(3.2vw, 16px);
+    padding-right: max(3.2vw, 16px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nav.solid {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.6vw, 36px);
+    flex-wrap: wrap;
+  }
+  .links a {
+    font-size: 19px;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 6px 0;
+    position: relative;
+  }
+  .links a:not(.cv)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s ease;
+  }
+  .links a:not(.cv):hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .cv {
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    padding: 3px 13px !important;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .cv:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  @media (max-width: 600px) {
+    .nav {
+      padding-top: 14px;
+    }
+    .nav .wrap {
+      flex-wrap: nowrap;
+    }
+    .links {
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .links a {
+      font-size: 15px;
+    }
+    .links .about {
+      display: none;
+    }
+    .cv {
+      padding: 2px 10px !important;
+    }
+  }
+  @media (max-width: 480px) {
+    .links .approach {
+      display: none;
+    }
+  }
+</style>

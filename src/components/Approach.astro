@@ -1,0 +1,98 @@
+---
+import { steps } from "../data/approach";
+import ApproachCard from "./ApproachCard.astro";
+import SectionHeader from "./SectionHeader.astro";
+---
+
+<section id="how">
+  <div class="wrap">
+    <SectionHeader
+      title="How I work"
+      intro="Four simple steps I usually follow. I'm still refining them as I learn, so if you see a better way, I'd love to hear it."
+    />
+    <ol class="steps">
+      {steps.map((step, k) => (
+        <li class="step" style={`--k:${k}`}>
+          <ApproachCard step={step} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { onVisible, prefersReducedMotion } from "../scripts/motion";
+
+  /* cards rise in once, one after another */
+  const list = document.querySelector("#how .steps");
+  if (list && !prefersReducedMotion()) {
+    document.documentElement.classList.add("js");
+    onVisible(list, () => list.classList.add("in"), {
+      threshold: 0.25,
+      once: true,
+    });
+  }
+</script>
+
+<style>
+  @media (min-width: 601px) {
+    #how {
+      min-height: calc(100svh - 128px);
+      padding-block: clamp(56px, 9vh, 100px);
+      scroll-margin-top: 28px;
+    }
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s3);
+    position: relative;
+    align-items: start;
+  }
+  .step {
+    position: relative;
+    z-index: 1;
+  }
+  .step:nth-child(even) {
+    margin-top: var(--s4);
+  }
+  :global(.js) .steps .step {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  :global(.js) .steps.in .step {
+    animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    animation-delay: calc(var(--k) * 130ms);
+  }
+  @keyframes rise {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .step:nth-child(even) {
+      margin-top: 24px;
+    }
+  }
+  @media (max-width: 600px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .step:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .steps .step {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

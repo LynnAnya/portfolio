@@ -1,0 +1,111 @@
+---
+import { footerLinks } from "../data/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+---
+
+<footer>
+  <svg
+    class="wave"
+    viewBox="0 0 1440 80"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M0 48 C240 8 480 8 720 40 S1200 76 1440 28 V80 H0Z"
+      fill="var(--bg2)"
+    ></path>
+  </svg>
+  <div class="wrap">
+    <div>
+      <Logo class="sign" />
+      <p>Thanks for staying with me this far.</p>
+    </div>
+    <nav aria-label="Elsewhere">
+      {footerLinks.map((link) => (
+        <a
+          class="ico"
+          href={link.href}
+          aria-label={link.label}
+          title={link.label}
+          {...(link.newTab && { target: "_blank", rel: "noopener noreferrer" })}
+        >
+          <Icon name={link.icon} />
+        </a>
+      ))}
+    </nav>
+    <small>© 2026 Lynn. Designed and built by me, with a little help.</small>
+  </div>
+</footer>
+
+<style>
+  footer {
+    position: relative;
+    background: var(--bg2);
+    margin-top: clamp(40px, 6vw, 80px);
+    padding-block: 24px 32px;
+  }
+  .wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    width: 100%;
+    height: clamp(40px, 6vw, 80px);
+    display: block;
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px 28px;
+    align-items: center;
+  }
+  footer :global(.sign) {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  footer :global(.sign) + p {
+    color: var(--soft);
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ico {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--panel) 45%, transparent);
+    transition:
+      background 0.25s,
+      color 0.25s,
+      transform 0.25s;
+  }
+  .ico:hover {
+    background: var(--navy);
+    color: var(--onnavy);
+    transform: translateY(-2px);
+  }
+  .ico :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  small {
+    grid-column: 1/-1;
+    color: var(--soft);
+    font-size: 13px;
+    padding-top: 12px;
+  }
+  @media (max-width: 600px) {
+    footer .wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

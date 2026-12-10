@@ -1,0 +1,118 @@
+---
+import Bubble from "./Bubble.astro";
+import Mascot from "./Mascot.astro";
+---
+
+<button id="peeker" type="button" aria-label="Hide Lynn" inert>
+  <Bubble side="l">
+    <span id="peeksay">Psst, over here!</span>
+  </Bubble>
+  <Mascot pose="peek" alt="" />
+</button>
+
+<script>
+  import {
+    hasFinePointer,
+    onVisible,
+    prefersReducedMotion,
+  } from "../scripts/motion";
+
+  /* Lynn peeks in from the left edge now and then: at most 4 times a visit,
+     at least 18s apart, skipping 35% of chances, first check after 7s */
+  const peeker = document.getElementById("peeker") as HTMLButtonElement;
+  const say = document.getElementById("peeksay")!;
+  const phone = matchMedia("(max-width: 600px)");
+  const lines = {
+    about: "Psst, scroll down!",
+    work: hasFinePointer() ? "Hover a project!" : "Peek at my projects!",
+    how: "This is my favourite part!",
+    experience: "Still reading? Nice.",
+    contact: "Your turn to talk!",
+  };
+  type SectionId = keyof typeof lines;
+
+  if (!prefersReducedMotion()) {
+    let current: SectionId = "about";
+    let last = Date.now();
+    let shown = 0;
+    let hideTimer = 0;
+
+    const hide = () => {
+      peeker.classList.remove("on");
+      peeker.inert = true;
+      clearTimeout(hideTimer);
+    };
+    const show = () => {
+      say.textContent = lines[current];
+      peeker.classList.add("on");
+      peeker.inert = false;
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(hide, 4200);
+    };
+    const maybePeek = () => {
+      const now = Date.now();
+      if (
+        phone.matches ||
+        shown >= 4 ||
+        now - last < 18000 ||
+        peeker.classList.contains("on") ||
+        Math.random() < 0.35
+      )
+        return;
+      last = now;
+      shown++;
+      window.setTimeout(show, 900 + Math.random() * 1500);
+    };
+
+    onVisible(
+      document.querySelectorAll("main section"),
+      (section) => {
+        if (section.id in lines) current = section.id as SectionId;
+        maybePeek();
+      },
+      { threshold: 0.45 },
+    );
+    peeker.addEventListener("click", hide);
+    window.setTimeout(() => {
+      last = 0;
+      maybePeek();
+    }, 7000);
+  }
+</script>
+
+<style>
+  #peeker {
+    position: fixed;
+    left: 0;
+    bottom: 14vh;
+    z-index: 25;
+    width: clamp(110px, 12vw, 170px);
+    transform: translateX(-105%);
+    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: none;
+  }
+  #peeker.on {
+    transform: translateX(-12%);
+  }
+  #peeker :global(img) {
+    width: 100%;
+    filter: drop-shadow(4px 10px 8px rgba(20, 35, 50, 0.2));
+  }
+  #peeker :global(.talk) {
+    left: 84%;
+    top: 2%;
+    opacity: 0;
+    transition: opacity 0.3s 0.5s;
+  }
+  #peeker.on :global(.talk) {
+    opacity: 1;
+  }
+  @media (max-width: 600px), (prefers-reduced-motion: reduce) {
+    #peeker {
+      display: none;
+    }
+  }
+</style>

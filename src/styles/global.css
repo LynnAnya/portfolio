@@ -1,0 +1,183 @@
+:root {
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --gap-intro: 16px;
+  --gap-content: clamp(40px, 7vh, 64px);
+  color-scheme: light dark;
+  --bg: light-dark(#d5e4ee, #121e29);
+  --bg2: light-dark(#c9dbe7, #172634);
+  --ink: light-dark(#1d2b3a, #e4edf3);
+  --soft: light-dark(#4c5d6e, #a9bccb);
+  --panel: light-dark(#f6f3ec, #1b2b3a);
+  --line: light-dark(#9fb6c6, #33485a);
+  --teal: light-dark(#4f9a99, #6fb8b5);
+  --rose: light-dark(#c9707d, #e597a2);
+  --navy: light-dark(#2a3d66, #a9c2ee);
+  --onnavy: light-dark(#f6f3ec, #121e29);
+  --font:
+    "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: fixed;
+  left: var(--s2);
+  top: var(--s2);
+  z-index: 40;
+  translate: 0 -200%;
+}
+.skip:focus-visible {
+  translate: none;
+}
+
+.wrap {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding-left: max(4.5vw, 16px);
+  padding-right: max(4.5vw, 16px);
+}
+
+section {
+  position: relative;
+  padding-block: clamp(64px, 9vw, 128px);
+}
+@media (min-width: 601px) {
+  main > section {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(78px, 12vh, 120px) clamp(20px, 5vh, 64px);
+  }
+  main > section > .wrap {
+    width: 100%;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(30px, min(4.4vw, 7.2vh), 52px);
+}
+p {
+  margin: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: 500 15px var(--font);
+  text-decoration: none;
+  border: 1.5px solid var(--navy);
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.btn.solid {
+  background: var(--navy);
+  color: var(--onnavy);
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--navy);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* small oval speech bubble (see Bubble.astro); each section positions it */
+.talk {
+  position: absolute;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 50%;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.talk .tt {
+  position: absolute;
+  top: calc(100% - 9px);
+  width: 30px;
+  height: 26px;
+  z-index: -1;
+  overflow: visible;
+}
+.talk.r .tt {
+  right: 16%;
+}
+.talk.l .tt {
+  left: 16%;
+  transform: scaleX(-1);
+}
+
+/* mascot sway, shared by the hero and projects poses */
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

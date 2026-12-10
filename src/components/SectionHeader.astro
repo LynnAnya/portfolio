@@ -1,0 +1,67 @@
+---
+import Bubble from "./Bubble.astro";
+import Mascot, { type Pose } from "./Mascot.astro";
+
+interface Props {
+  title: string;
+  intro: string;
+  /** Decorative pose beside the title, with a speech bubble. */
+  mascot?: { pose: Pose; line: string };
+}
+
+const { title, intro, mascot } = Astro.props;
+---
+
+<div class="head">
+  <div>
+    <h2>{title}</h2>
+    <p>{intro}</p>
+  </div>
+  {mascot && (
+    <div class="pointer" aria-hidden="true">
+      <Mascot pose={mascot.pose} alt="" />
+      <Bubble side="l">{mascot.line}</Bubble>
+    </div>
+  )}
+</div>
+
+<style>
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) auto;
+    justify-content: start;
+    align-items: end;
+    gap: clamp(16px, 3vw, 48px);
+    margin-bottom: var(--gap-content);
+  }
+  .head p {
+    color: var(--soft);
+    margin-top: var(--gap-intro);
+    max-width: 36em;
+    font-size: clamp(15px, 2.4vh, 17px);
+  }
+  .pointer {
+    width: clamp(90px, min(12vw, 17vh), 170px);
+    position: relative;
+    /* sit her feet just above the first project line */
+    translate: 0 calc(var(--gap-content) - 12px);
+  }
+  .pointer :global(img) {
+    width: 100%;
+    transform-origin: 50% 100%;
+    animation: sway 5s ease-in-out infinite;
+    filter: drop-shadow(0 10px 8px rgba(20, 35, 50, 0.16));
+  }
+  .pointer :global(.talk) {
+    left: 78%;
+    top: -2px;
+  }
+  @media (max-width: 600px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+    .pointer {
+      display: none;
+    }
+  }
+</style>

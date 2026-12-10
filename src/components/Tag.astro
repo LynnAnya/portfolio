@@ -1,0 +1,55 @@
+---
+interface Props {
+  /** tech: grey chip · live: teal badge with a dot · label: plain badge */
+  variant: "tech" | "live" | "label";
+}
+
+const { variant } = Astro.props;
+---
+
+<span
+  class:list={[
+    variant === "tech" ? "chip" : "live",
+    { alt: variant === "label" },
+  ]}
+>
+  <slot />
+</span>
+
+<style>
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal);
+    border: 1px solid color-mix(in srgb, var(--teal) 50%, transparent);
+    border-radius: 6px;
+    padding: 1px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+  .live::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .live.alt {
+    color: var(--soft);
+    border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .live.alt::before {
+    display: none;
+  }
+  .chip {
+    font-size: 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--panel) 55%, transparent);
+  }
+</style>
