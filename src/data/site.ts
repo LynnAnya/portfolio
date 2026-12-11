@@ -1,9 +1,8 @@
 import type { IconName } from "../components/Icon.astro";
 
 /*
- * Placeholders Lynn fills in before launch:
- * url (<DOMAIN>, also update public/robots.txt), formspreeId (<FORMSPREE_ID>),
- * turnstileSiteKey (<TURNSTILE_SITE_KEY>).
+ * If you add your own domain, update url here, the Sitemap line in
+ * public/robots.txt and the widget's hostnames in Cloudflare Turnstile.
  */
 export const site = {
   name: "Lynn",
@@ -12,14 +11,14 @@ export const site = {
     "Hi, I'm Lynn. I build tools that fit the way you work. See my AI, web and data projects, from a live customer records system to a rentals data pipeline.",
   ogImageAlt:
     "Clay figure of Lynn waving beside a speech bubble that says Hi, I'm Lynn",
-  url: "https://your-domain.example",
+  url: "https://lynn-portfolio.anyarinn-ch.workers.dev",
   email: "lynn.anyarin@gmail.com",
   linkedin: "https://www.linkedin.com/in/lynn-anyarin-05781b161",
   github: "https://github.com/LynnAnya",
   cv: "/cv/Lynn-Anyarin-CV.pdf",
-  formspreeId: "FORMSPREE_ID",
-  // Cloudflare's public "always passes" test key. Swap in the real site key before launch.
-  turnstileSiteKey: "1x00000000000000000000AA",
+  formspreeId: "xvkrkznr",
+  // Public site key; the secret key lives only in Formspree's CAPTCHA settings.
+  turnstileSiteKey: "0x4AAAAAAGql2UDdfE_ZE1dB",
 } as const;
 
 export type NavLink = {

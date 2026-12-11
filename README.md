@@ -31,17 +31,13 @@ Run `format` and `build` before every commit. Both should finish with no errors.
 
 Pushes to `main` deploy to production. Other branches get preview URLs.
 
-## Before launch: fill in the placeholders
+## Own domain (optional, later)
 
-All of them are in `src/data/site.ts`, unless noted:
+1. Add the domain to the Worker in Cloudflare (**Settings → Domains & Routes → Add → Custom domain**).
+2. Add it to the Turnstile widget's hostnames in Cloudflare.
+3. Update `url` in `src/data/site.ts` and the `Sitemap:` line in `public/robots.txt`, then push.
 
-| Placeholder        | Where                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| Domain             | `url`, and the `Sitemap:` line in `public/robots.txt`                                  |
-| Formspree form ID  | `formspreeId`                                                                          |
-| Turnstile site key | `turnstileSiteKey` (currently Cloudflare's test key). The secret key goes in Formspree |
-
-Turnstile setup: create a widget in Cloudflare for your domain and `localhost`, then paste its **secret** key into Formspree's CAPTCHA settings. The site key is public. The secret key never goes in this repo.
+The contact form posts to Formspree (`formspreeId` in `site.ts`), protected by Cloudflare Turnstile (`turnstileSiteKey`). The site key is public. The **secret** key lives only in Formspree's CAPTCHA settings and never goes in this repo.
 
 ## Add a project
 
