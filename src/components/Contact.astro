@@ -1,0 +1,71 @@
+---
+import { site } from "../data/site";
+import Bubble from "./Bubble.astro";
+import ContactForm from "./ContactForm.astro";
+import Mascot from "./Mascot.astro";
+---
+
+<section class="contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Come talk to me</h2>
+      <p class="lead">
+        Looking for someone early in their tech career who asks why before
+        building? Or just want to swap ideas about software people actually use?
+        I'd love to hear from you.
+      </p>
+      <a class="mail" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+      <div class="bye" aria-hidden="true">
+        <Bubble side="r">I saved you a seat!</Bubble>
+        <Mascot pose="sit" alt="" />
+      </div>
+    </div>
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .contact .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+  .contact h2 {
+    font-size: clamp(34px, min(6vw, 10vh), 76px);
+  }
+  .lead {
+    margin-top: var(--s3);
+    color: var(--soft);
+    font-size: clamp(16px, 2.7vh, 19px);
+    max-width: 28em;
+  }
+  .mail {
+    display: inline-block;
+    margin-top: var(--s4);
+    font-size: clamp(19px, 2vw, 24px);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--rose);
+    padding-bottom: 2px;
+  }
+  .bye {
+    position: relative;
+    width: clamp(120px, min(14vw, 27vh), 215px);
+    margin: clamp(8px, 2vh, 24px) 8% 0 auto;
+    pointer-events: none;
+  }
+  .bye :global(.talk) {
+    right: 90%;
+    top: 4%;
+  }
+  .bye :global(img) {
+    filter: drop-shadow(0 12px 10px rgba(20, 35, 50, 0.18));
+  }
+  @media (max-width: 900px) {
+    .contact .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

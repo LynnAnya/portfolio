@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"span"> {
+  /** Which side the tail points from. */
+  side: "l" | "r";
+}
+
+const { side, class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["talk", side, className]} {...rest}>
+  <slot />
+  <svg class="tt" viewBox="0 0 30 26" aria-hidden="true">
+    <path
+      d="M3 0 C6 10 14 19 28 24 C17 23 9 17 13 0"
+      fill="color-mix(in srgb,var(--panel) 88%,transparent)"
+      stroke="color-mix(in srgb,var(--ink) 30%,transparent)"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+</span>

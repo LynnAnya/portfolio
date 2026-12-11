@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import wave from "../assets/mascot/lyn-wave.webp";
+import point from "../assets/mascot/lyn-point.webp";
+import laptop from "../assets/mascot/lyn-laptop.webp";
+import sit from "../assets/mascot/lyn-sit.webp";
+import peek from "../assets/mascot/lyn-peek.webp";
+
+const poses = { wave, point, laptop, sit, peek };
+
+export type Pose = keyof typeof poses;
+
+interface Props {
+  pose: Pose;
+  /** Use "" when the figure is decorative. */
+  alt: string;
+  /** Load eagerly with high fetch priority (above-the-fold only). */
+  priority?: boolean;
+  class?: string;
+}
+
+const { pose, alt, priority = false, class: className } = Astro.props;
+---
+
+<Image
+  src={poses[pose]}
+  alt={alt}
+  priority={priority}
+  class={className}
+  quality={90}
+/>

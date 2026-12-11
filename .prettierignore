@@ -1,0 +1,6 @@
+reference/
+dist/
+.astro/
+.wrangler/
+package-lock.json
+CLAUDE.md

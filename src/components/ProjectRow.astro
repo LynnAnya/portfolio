@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+import Icon from "./Icon.astro";
+import ProjectPreview from "./ProjectPreview.astro";
+import Tag from "./Tag.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const newTab = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<li class="row">
+  <span class="yr">{p.year}</span>
+  <div>
+    <h3>
+      {p.title}
+      <Tag variant={p.live ? "live" : "label"}>{p.badge}</Tag>
+    </h3>
+    <p class="desc">{p.desc}</p>
+  </div>
+  <div class="chips">
+    {p.tags.map((tag) => (
+      <Tag variant="tech">{tag}</Tag>
+    ))}
+  </div>
+  <div class="acts">
+    {p.live && (
+      <a
+        class="act"
+        href={p.live}
+        aria-label={`Open ${p.title} live site${p.liveNote ? `, ${p.liveNote}` : ""}`}
+        title={p.liveNote ? `Live site (${p.liveNote})` : "Live site"}
+        {...newTab}
+      >
+        <Icon name="external" />
+      </a>
+    )}
+    <a
+      class="act"
+      href={p.github}
+      aria-label={`${p.title} on GitHub`}
+      title="GitHub"
+      {...newTab}
+    >
+      <Icon name="github" />
+    </a>
+  </div>
+  <div class="thumb" aria-hidden="true">
+    {"screenshot" in p.preview ? (
+      <Image
+        src={p.preview.screenshot}
+        alt={p.preview.alt}
+        widths={[360, 720, 1080]}
+        sizes="360px"
+        quality={85}
+      />
+    ) : (
+      <ProjectPreview title={p.title} {...p.preview} />
+    )}
+  </div>
+</li>
+
+<style>
+  .row {
+    border-bottom: 1.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) clamp(260px, 27vw, 420px) 92px;
+    gap: 20px;
+    align-items: center;
+    padding: clamp(16px, 2.4vh, 24px) 8px;
+    transition:
+      padding 0.35s ease,
+      background 0.35s;
+  }
+  .row:hover {
+    padding-left: 22px;
+    background: color-mix(in srgb, var(--panel) 40%, transparent);
+  }
+  .yr {
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .row h3 {
+    font-size: clamp(19px, min(2.2vw, 3.6vh), 28px);
+    font-weight: 500;
+  }
+  .desc {
+    color: var(--soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .acts {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .act {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    color: var(--ink);
+    transition:
+      background 0.25s,
+      color 0.25s,
+      transform 0.25s;
+  }
+  .act :global(svg) {
+    width: 19px;
+    height: 19px;
+  }
+  .act:hover {
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-2px);
+  }
+  .thumb {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+    }
+    .chips {
+      grid-column: 2/3;
+    }
+    .acts {
+      grid-row: 1;
+      grid-column: 3;
+    }
+    .thumb {
+      display: block;
+      grid-column: 2/3;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      max-width: 360px;
+    }
+    .thumb > :global(*) {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+    .act {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>

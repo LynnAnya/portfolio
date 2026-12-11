@@ -1,0 +1,98 @@
+---
+import type { ApproachStep } from "../data/approach";
+import Icon from "./Icon.astro";
+
+interface Props {
+  step: ApproachStep;
+}
+
+const { icon, title, body, highlight } = Astro.props.step;
+const [before, after] = highlight ? body.split(highlight) : [body];
+---
+
+<div class="card">
+  <div class="cardtop">
+    <span class="sic">
+      <Icon name={icon} />
+    </span>
+  </div>
+  <h3>{title}</h3>
+  <p>
+    {before}
+    {highlight && <span class="ul">{highlight}</span>}
+    {after}
+  </p>
+</div>
+
+<style>
+  .card {
+    height: 100%;
+    background: color-mix(in srgb, var(--panel) 55%, transparent);
+    backdrop-filter: blur(3px);
+    border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    border-radius: 14px;
+    padding: clamp(16px, 2.8vh, 28px) clamp(16px, 1.6vw, 24px);
+    rotate: calc((var(--k) - 1.5) * 0.9deg);
+    animation: bob 6s ease-in-out infinite;
+    animation-delay: calc(var(--k) * -1.4s);
+    transition:
+      translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+      rotate 0.35s,
+      box-shadow 0.35s,
+      border-color 0.35s;
+    box-shadow: 0 10px 24px -18px rgba(20, 35, 50, 0.35);
+  }
+  .card:hover {
+    translate: 0 -10px;
+    rotate: 0deg;
+    border-color: color-mix(in srgb, var(--teal) 60%, transparent);
+    box-shadow: 0 22px 34px -20px rgba(20, 35, 50, 0.45);
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .cardtop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--s2);
+  }
+  .sic {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--teal);
+    background: color-mix(in srgb, var(--teal) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+  }
+  .sic :global(svg) {
+    width: 23px;
+    height: 23px;
+  }
+  .card h3 {
+    font-size: clamp(18px, 2.8vh, 21px);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .ul {
+    text-decoration: underline;
+    text-decoration-color: var(--rose);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    color: var(--ink);
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      rotate: 0deg;
+    }
+  }
+</style>

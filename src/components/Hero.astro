@@ -1,0 +1,137 @@
+---
+import HeroFigure from "./HeroFigure.astro";
+import ScrollHint from "./ScrollHint.astro";
+
+const hello = "Hi, I'm Lynn. I'm here to help you get organised, your way.";
+---
+
+<section class="hero" id="about">
+  <div class="wrap">
+    <div class="bubble">
+      <h1>
+        {hello.split(" ").map((word, i) => (
+          <>
+            {i > 0 && " "}
+            <span class="w" style={`--i:${i}`}>
+              {word}
+            </span>
+          </>
+        ))}
+      </h1>
+      <p class="sub">
+        Your tools should fit the way you work, not the other way round. I
+        listen for what feels slow, confusing or too complex, then shape a
+        product around you so your day runs smoother. Right now I'm growing into
+        AI product development, software development and product ownership.
+      </p>
+      <div class="cta">
+        <a class="btn solid" href="#work">
+          See my work
+        </a>
+        <a class="btn ghost" href="#contact">
+          Bring me your messy problem
+        </a>
+      </div>
+      <svg class="tail" viewBox="0 0 60 46" aria-hidden="true">
+        <path
+          d="M2 8 C22 12 40 20 58 42 C40 34 22 30 6 28"
+          fill="color-mix(in srgb,var(--panel) 52%,transparent)"
+          stroke="color-mix(in srgb,var(--ink) 30%,transparent)"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </div>
+    <HeroFigure />
+  </div>
+  <ScrollHint />
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(84px, 13vh, 120px);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    width: 100%;
+  }
+  .bubble {
+    position: relative;
+    background: color-mix(in srgb, var(--panel) 52%, transparent);
+    backdrop-filter: blur(2px);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    border-radius: 50%;
+    padding: 12.5% 11% 12.5% 15.5%;
+    width: 100%;
+    max-width: calc((100svh - 150px) * 1.32);
+    justify-self: start;
+    box-shadow: 6px 7px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .tail {
+    position: absolute;
+    right: -34px;
+    top: 64%;
+    width: 60px;
+    height: 46px;
+    overflow: visible;
+  }
+  h1 {
+    font-size: clamp(26px, min(3.4vw, 6.2vh), 46px);
+  }
+  .w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.2) forwards;
+    animation-delay: calc(var(--i) * 90ms + 250ms);
+  }
+  @keyframes pop {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .sub {
+    margin-top: var(--s2);
+    font-size: clamp(15px, min(1.3vw, 2.5vh), 18px);
+    color: var(--soft);
+    max-width: 34em;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--s3);
+  }
+  @media (max-width: 900px) {
+    .hero .wrap {
+      grid-template-columns: 1fr;
+    }
+    .tail {
+      right: auto;
+      left: 58%;
+      top: auto;
+      bottom: -40px;
+      transform: rotate(80deg);
+    }
+  }
+  @media (max-width: 600px) {
+    .hero {
+      padding-top: 110px;
+      min-height: 0;
+    }
+    .bubble {
+      border-radius: 28px;
+      padding: 28px 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .w {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

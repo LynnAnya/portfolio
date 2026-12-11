@@ -1,0 +1,47 @@
+<a class="scroll-hint" href="#work" aria-label="Scroll to projects">
+  scroll<span></span>
+</a>
+
+<style>
+  .scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(8px, 2.4vh, 24px);
+    text-decoration: none;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .scroll-hint span {
+    width: 1.5px;
+    height: clamp(18px, 4vh, 34px);
+    background: linear-gradient(var(--soft), transparent);
+    animation: drop 1.8s infinite;
+  }
+  @keyframes drop {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    51% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+  @media (max-width: 600px) {
+    .scroll-hint {
+      display: none;
+    }
+  }
+</style>

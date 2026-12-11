@@ -1,0 +1,60 @@
+---
+import Mascot from "./Mascot.astro";
+---
+
+<div class="stage">
+  <div class="hero-fig">
+    <Mascot pose="wave" alt="Clay figure of Lynn waving hello" priority />
+    <span class="ground" aria-hidden="true"></span>
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+  }
+  .hero-fig {
+    position: relative;
+    width: min(100%, 420px, calc((100svh - 190px) * 0.6));
+    margin: 0 auto;
+    padding-bottom: 24px;
+  }
+  .hero-fig :global(img) {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    transform-origin: 50% 100%;
+    animation: sway 5.5s ease-in-out infinite;
+    filter: drop-shadow(0 16px 14px rgba(20, 35, 50, 0.16));
+  }
+  .ground {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 14px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--ink) 22%, transparent),
+      transparent
+    );
+    animation: ground 5.5s ease-in-out infinite;
+  }
+  @keyframes ground {
+    50% {
+      transform: scaleX(0.85);
+      opacity: 0.7;
+    }
+  }
+  @media (max-width: 900px) {
+    .stage {
+      max-width: 520px;
+      width: 100%;
+      justify-self: center;
+    }
+    .hero-fig {
+      width: min(80%, 340px);
+    }
+  }
+</style>

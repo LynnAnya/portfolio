@@ -1,0 +1,62 @@
+---
+interface Props {
+  /** Renders a link when set, otherwise a plain signature. */
+  href?: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+const Element = href ? "a" : "div";
+---
+
+<Element
+  class:list={["logo", className]}
+  href={href}
+  aria-label={href ? "Lynn, back to top" : undefined}
+>
+  <span class="nm">
+    Lynn
+    <svg class="sw" viewBox="0 0 34 26" aria-hidden="true">
+      <path
+        d="M1 1 C1 13 6 21 15 21 C22 21 27 16 30 9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+      ></path>
+      <circle cx="31" cy="6" r="3.2" fill="var(--rose)"></circle>
+    </svg>
+  </span>
+</Element>
+
+<style>
+  .logo {
+    font-size: 28px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nm {
+    display: inline-block;
+    position: relative;
+    transform: rotate(-6deg) skewX(-10deg);
+    padding-right: 26px;
+    line-height: 1;
+  }
+  .sw {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    width: 30px;
+    height: 23px;
+    overflow: visible;
+  }
+  @media (max-width: 600px) {
+    .logo {
+      font-size: 22px;
+    }
+  }
+</style>

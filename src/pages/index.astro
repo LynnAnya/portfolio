@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Approach from "../components/Approach.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Hero from "../components/Hero.astro";
+import Peeker from "../components/Peeker.astro";
+import Projects from "../components/Projects.astro";
+---
+
+<Base>
+  <Hero />
+  <Projects />
+  <Approach />
+  <Experience />
+  <Contact />
+  <Peeker slot="after" />
+</Base>

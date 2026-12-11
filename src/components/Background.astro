@@ -1,0 +1,134 @@
+---
+/*
+ * 18 teal shapes from a seeded random sequence, so every build draws the same
+ * picture. Odd shapes drift; waves also flow; the even ones stay still.
+ */
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+type Shape = { move: boolean; style?: string } & (
+  | { kind: "ring"; x: number; y: number; r: number }
+  | { kind: "wave"; d: string }
+  | { kind: "dots"; dots: { x: number; y: number }[] }
+  | { kind: "dash"; x1: number; y1: number; x2: number; y2: number }
+);
+
+const shapes: Shape[] = [];
+for (let i = 0; i < 18; i++) {
+  const move = i % 2 === 1;
+  const x = rnd() * 1440;
+  const y = rnd() * 900;
+  const t = move ? 16 + rnd() * 14 : 0;
+  const dx = (rnd() - 0.5) * (move ? 380 : 0);
+  const dy = (rnd() - 0.5) * (move ? 220 : 0);
+  const r = (rnd() - 0.5) * (move ? 40 : 0);
+  const style = move
+    ? `--t:${t.toFixed(0)}s;--x:${dx.toFixed(0)}px;--y:${dy.toFixed(0)}px;--r:${r.toFixed(0)}deg;transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px;transform-box:view-box`
+    : undefined;
+  const kind = i % 4;
+  if (kind === 0)
+    shapes.push({ move, style, kind: "ring", x, y, r: 30 + rnd() * 70 });
+  if (kind === 1)
+    shapes.push({
+      move,
+      style,
+      kind: "wave",
+      d: `M${x} ${y} q40 -30 80 0 t80 0 t80 0 t80 0`,
+    });
+  if (kind === 2) {
+    const dots = [];
+    for (let a = 0; a < 4; a++)
+      for (let b = 0; b < 4; b++) dots.push({ x: x + a * 16, y: y + b * 16 });
+    shapes.push({ move, style, kind: "dots", dots });
+  }
+  if (kind === 3) {
+    const x2 = x + 120 + rnd() * 100;
+    const y2 = y - 40 + rnd() * 80;
+    shapes.push({ move, style, kind: "dash", x1: x, y1: y, x2, y2 });
+  }
+}
+---
+
+<svg
+  id="bgfx"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+  viewBox="0 0 1440 900"
+>
+  {shapes.map((s) => (
+    <g class:list={{ d: s.move }} style={s.style}>
+      {s.kind === "ring" && (
+        <circle
+          cx={s.x}
+          cy={s.y}
+          r={s.r}
+          fill="none"
+          stroke="var(--teal)"
+          stroke-width="1.5"
+          opacity=".45"
+        />
+      )}
+      {s.kind === "wave" && (
+        <path
+          class:list={{ fl: s.move }}
+          d={s.d}
+          fill="none"
+          stroke="var(--teal)"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          opacity=".45"
+        />
+      )}
+      {s.kind === "dots" && (
+        <g fill="var(--teal)" opacity=".45">
+          {s.dots.map((p) => (
+            <circle cx={p.x} cy={p.y} r="2.2" />
+          ))}
+        </g>
+      )}
+      {s.kind === "dash" && (
+        <line
+          x1={s.x1}
+          y1={s.y1}
+          x2={s.x2}
+          y2={s.y2}
+          stroke="var(--teal)"
+          stroke-width="1.5"
+          stroke-dasharray="2 9"
+          stroke-linecap="round"
+          opacity=".55"
+        />
+      )}
+    </g>
+  ))}
+</svg>
+
+<style>
+  #bgfx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .d {
+    animation: drift var(--t, 60s) ease-in-out infinite alternate;
+  }
+  .fl {
+    stroke-dasharray: 7 11;
+    animation: flow 7s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -180;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translate(var(--x, 40px), var(--y, -30px))
+        rotate(var(--r, 8deg));
+    }
+  }
+</style>

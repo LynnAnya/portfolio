@@ -1,0 +1,73 @@
+<svg class="curve" id="curve" aria-hidden="true"></svg>
+
+<script>
+  import { prefersReducedMotion } from "../scripts/motion";
+
+  /* a curved line draws down the timeline as you scroll, with a dot on its tip */
+  const svg = document.getElementById("curve")!;
+  const grid = svg.parentElement!;
+  const reduce = prefersReducedMotion();
+  let path: SVGPathElement | null = null;
+  let dot: SVGCircleElement | null = null;
+  let len = 0;
+
+  function draw() {
+    const W = grid.clientWidth;
+    const H = grid.clientHeight;
+    const x0 = W * 0.92;
+    const x1 = W * 0.1;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const d = `M${x0} 0 C${W * 1.02} ${H * 0.35} ${W * 0.45} ${H * 0.45} ${W * 0.42} ${H * 0.7} S${x1 + 40} ${H * 0.98} ${x1} ${H + 20}`;
+    svg.innerHTML = `<path class="ghost" d="${d}"/><path class="line" d="${d}"/><circle r="7"/>`;
+    path = svg.querySelector("path.line");
+    dot = svg.querySelector("circle");
+    len = path!.getTotalLength();
+    path!.style.strokeDasharray = String(len);
+    progress();
+  }
+
+  function progress() {
+    if (!path || !dot) return;
+    const r = grid.getBoundingClientRect();
+    const vh = innerHeight;
+    const p = reduce
+      ? 1
+      : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.2)));
+    path.style.strokeDashoffset = String(len * (1 - p));
+    const tip = path.getPointAtLength(len * p);
+    dot.setAttribute("cx", String(tip.x));
+    dot.setAttribute("cy", String(tip.y));
+  }
+
+  new ResizeObserver(draw).observe(grid);
+  addEventListener("scroll", progress, { passive: true });
+</script>
+
+<style>
+  .curve {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .curve :global(path) {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .curve :global(.ghost) {
+    stroke: var(--line);
+    stroke-dasharray: 2 10;
+  }
+  .curve :global(circle) {
+    fill: var(--rose);
+  }
+  @media (max-width: 900px) {
+    .curve {
+      display: none;
+    }
+  }
+</style>
